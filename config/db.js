@@ -1,16 +1,15 @@
 const mongoose = require('mongoose');
-//importing Mongoose 
-//to connect and work with MongoDB
 
-const connectDB = async () => {//takes time
-    try{
-        await mongoose.connect(//until the connection is complete
-            "your-connection-string",
-            { dbName: "Books" }
-        );
-        console.log('database connection successful');
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI, {
+      dbName: "Books",  // optional; your DB name
+    });
+    console.log('Database connection successful');
+  } catch (error) {
+    console.error(`Error connecting to DB: ${error}`);
+    process.exit(1);
+  }
+};
 
-    } catch(error){//if connextion fails
-        console.log(`error in connection with DB. ${error}`);
-    }};
-    module.exports = connectDB;//use this function in other files
+module.exports = connectDB;

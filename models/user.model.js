@@ -17,6 +17,12 @@ const userSchema = new mongoose.Schema({
     
   },
   favBooks: [{ type: mongoose.Schema.Types.ObjectId, ref: "Book" }],
+    cart: [
+    {
+      book: { type: mongoose.Schema.Types.ObjectId, ref: 'Book' },
+      quantity: { type: Number, default: 1 }
+    }
+  ]
 
 });
 
